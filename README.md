@@ -8,7 +8,7 @@
 针对 **Minecraft 1.21.1 / NeoForge 21.1.x** 的工装风装饰灯具模组：
 4 种灯具 × 16 色染色 × 5 种模式（含 RGB 动画）× 红石控制 + 含水支持。
 
-![In-game room with lamps](docs/screenshot-room.jpg)
+![Worklights showcase](docs/showcase.jpg)
 
 ## 特性
 
@@ -47,8 +47,6 @@
 
 - 所有模式都受红石控制（RGB 与常开同极性：无信号亮、有信号灭）
 - **旋转灯具**（仅灯管）：贴顶/贴地切换长轴（东西↔南北），墙面切换横向↔竖向
-
-![RGB rainbow flow along a row of tubes](docs/screenshot-rgb-flow.jpg)
 
 ### 合成
 
