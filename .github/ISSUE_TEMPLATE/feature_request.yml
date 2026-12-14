@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a new lamp type, mode, recipe tweak or anything else
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the feature and why it fits the mod.
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: |
+        For example: lamp shape/size, brightness, recipe, mode behavior, redstone behavior.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues before opening this one
+          required: true

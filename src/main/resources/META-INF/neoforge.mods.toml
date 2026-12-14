@@ -6,9 +6,10 @@ license = "MIT"
 modId = "worklight"
 version = "1.0.0"
 displayName = "工装灯具 (Worklights)"
-authors = "YourName"
+authors = "NoirTiger"
+logoFile = "icon.png"
 description = '''工装风格的装饰灯具：平板灯、长条灯管、吸顶筒灯、吸顶射灯。
-支持 16 色染色与三档开关模式（常开 / 常闭 / 红石信号），可用扳手类工具切换。'''
+16 色染料染色、含水、红石控制；灯管支持 RGB 流光 / 循环呼吸 / 单色呼吸动画，扳手可切换模式与旋转灯具。'''
 
 [[dependencies.worklight]]
 modId = "neoforge"
