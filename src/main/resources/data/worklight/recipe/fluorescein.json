@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "worklight_materials",
+  "ingredients": [
+    { "item": "minecraft:red_dye" },
+    { "item": "minecraft:green_dye" },
+    { "item": "minecraft:blue_dye" },
+    { "item": "minecraft:redstone" }
+  ],
+  "result": { "id": "worklight:fluorescein", "count": 4 }
+}

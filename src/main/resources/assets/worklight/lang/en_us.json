@@ -1,0 +1,23 @@
+{
+  "block.worklight.panel_light": "Panel Light",
+  "block.worklight.tube_light": "Tube Light",
+  "block.worklight.can_light": "Can Light",
+  "block.worklight.spot_light": "Spot Light",
+  "item.worklight.fluorescein": "Fluorescein",
+  "item.worklight.wrench": "Worklights Wrench",
+  "itemGroup.worklight.lamps": "Worklights",
+  "message.worklight.mode.always_on": "Mode: Always On",
+  "message.worklight.mode.always_off": "Mode: Always Off",
+  "message.worklight.mode.rgb_flow": "Mode: Rainbow Flow",
+  "message.worklight.mode.rgb_cycle": "Mode: Color Cycle",
+  "message.worklight.mode.rgb_breathe": "Mode: Color Breathe",
+  "message.worklight.selected.always_on": "Selected: Always On",
+  "message.worklight.selected.always_off": "Selected: Always Off",
+  "message.worklight.selected.rgb_flow": "Selected: Rainbow Flow",
+  "message.worklight.selected.rgb_cycle": "Selected: Color Cycle",
+  "message.worklight.selected.rgb_breathe": "Selected: Color Breathe",
+  "message.worklight.selected.rotate": "Selected: Rotate Lamp",
+  "message.worklight.rotated": "Lamp rotated",
+  "message.worklight.rotate_tube_only": "Rotation only works on Tube Lights",
+  "message.worklight.rgb_tube_only": "RGB modes only work on Tube Lights"
+}

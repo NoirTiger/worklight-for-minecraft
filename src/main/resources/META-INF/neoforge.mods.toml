@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "worklight"
+version = "1.0.0"
+displayName = "工装灯具 (Worklights)"
+authors = "YourName"
+description = '''工装风格的装饰灯具：平板灯、长条灯管、吸顶筒灯、吸顶射灯。
+支持 16 色染色与三档开关模式（常开 / 常闭 / 红石信号），可用扳手类工具切换。'''
+
+[[dependencies.worklight]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.worklight]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"

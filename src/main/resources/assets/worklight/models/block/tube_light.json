@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "particle": "worklight:block/metal",
+    "metal": "worklight:block/metal",
+    "lens": "worklight:block/lens_tube"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 6],
+      "to": [1, 1, 10],
+      "faces": {
+        "down": { "texture": "#metal", "uv": [0, 0, 1, 4], "cullface": "down" },
+        "up": { "texture": "#metal", "uv": [0, 0, 1, 4] },
+        "north": { "texture": "#metal", "uv": [0, 0, 1, 1] },
+        "south": { "texture": "#metal", "uv": [0, 0, 1, 1] },
+        "west": { "texture": "#metal", "uv": [0, 0, 4, 1], "cullface": "west" }
+      }
+    },
+    {
+      "from": [15, 0, 6],
+      "to": [16, 1, 10],
+      "faces": {
+        "down": { "texture": "#metal", "uv": [0, 0, 1, 4], "cullface": "down" },
+        "up": { "texture": "#metal", "uv": [0, 0, 1, 4] },
+        "north": { "texture": "#metal", "uv": [0, 0, 1, 1] },
+        "south": { "texture": "#metal", "uv": [0, 0, 1, 1] },
+        "east": { "texture": "#metal", "uv": [0, 0, 4, 1], "cullface": "east" }
+      }
+    },
+    {
+      "from": [1, 0, 6],
+      "to": [15, 1, 10],
+      "faces": {
+        "down": { "texture": "#lens", "uv": [0, 0, 16, 16], "tintindex": 0, "cullface": "down" },
+        "up": { "texture": "#lens", "uv": [0, 0, 16, 16], "tintindex": 0 },
+        "north": { "texture": "#lens", "uv": [0, 0, 16, 4], "tintindex": 0 },
+        "south": { "texture": "#lens", "uv": [0, 0, 16, 4], "tintindex": 0 }
+      }
+    }
+  ]
+}

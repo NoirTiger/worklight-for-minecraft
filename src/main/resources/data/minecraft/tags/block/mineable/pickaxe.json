@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "worklight:panel_light",
+    "worklight:tube_light",
+    "worklight:can_light",
+    "worklight:spot_light"
+  ]
+}

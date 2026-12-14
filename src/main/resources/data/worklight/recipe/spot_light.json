@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "worklight_lamps",
+  "pattern": [
+    "NPN",
+    "PLP",
+    "NL "
+  ],
+  "key": {
+    "N": { "item": "minecraft:iron_nugget" },
+    "P": { "item": "minecraft:glass_pane" },
+    "L": { "item": "worklight:fluorescein" }
+  },
+  "result": { "id": "worklight:spot_light", "count": 6 }
+}

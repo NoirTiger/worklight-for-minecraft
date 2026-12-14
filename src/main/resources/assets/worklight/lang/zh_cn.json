@@ -1,0 +1,23 @@
+{
+  "block.worklight.panel_light": "平板灯",
+  "block.worklight.tube_light": "长条灯管",
+  "block.worklight.can_light": "吸顶筒灯",
+  "block.worklight.spot_light": "吸顶射灯",
+  "item.worklight.fluorescein": "荧光素",
+  "item.worklight.wrench": "工装扳手",
+  "itemGroup.worklight.lamps": "工装灯具",
+  "message.worklight.mode.always_on": "模式：常开",
+  "message.worklight.mode.always_off": "模式：常闭",
+  "message.worklight.mode.rgb_flow": "模式：彩虹流光",
+  "message.worklight.mode.rgb_cycle": "模式：循环呼吸",
+  "message.worklight.mode.rgb_breathe": "模式：单色呼吸",
+  "message.worklight.selected.always_on": "已选择：常开",
+  "message.worklight.selected.always_off": "已选择：常闭",
+  "message.worklight.selected.rgb_flow": "已选择：彩虹流光",
+  "message.worklight.selected.rgb_cycle": "已选择：循环呼吸",
+  "message.worklight.selected.rgb_breathe": "已选择：单色呼吸",
+  "message.worklight.selected.rotate": "已选择：旋转灯具",
+  "message.worklight.rotated": "已旋转灯具",
+  "message.worklight.rotate_tube_only": "旋转仅支持灯管",
+  "message.worklight.rgb_tube_only": "RGB 模式仅支持灯管"
+}

@@ -1,0 +1,106 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.91'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// MC 1.20.5 起官方使用 Java 21，1.21.1 模组必须编译到 Java 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    // 国内镜像优先，速度更快
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+}
+
+neoForge {
+    // NeoForge 版本，必须与 minecraft_version 匹配（1.21.1 -> 21.1.x）
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        // 开发用客户端：在工程里带 mod 直接启动游戏
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // 直接进测试世界（去掉下面这行就会正常停在主菜单）
+            programArguments.addAll '--quickPlaySingleplayer', 'WorklightTest'
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        // 数据生成器（配方/模型/掉落表等）
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// 把数据生成器的产物也当资源
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+dependencies {
+    // 需要依赖其它 mod 时在这里加，例如 JEI：
+    // compileOnly "mezz.jei:jei-${minecraft_version}-common-api:..."
+    // compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:..."
+    // localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:..."
+}
+
+// 让资源文件里的 ${version} 之类的占位符被替换（如果以后用模板方式写 mods.toml）
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// IDEA 里自动下载依赖源码，方便看 Minecraft 源码
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

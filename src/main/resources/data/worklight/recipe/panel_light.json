@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "worklight_lamps",
+  "pattern": [
+    "N N",
+    "PLP"
+  ],
+  "key": {
+    "N": { "item": "minecraft:iron_nugget" },
+    "P": { "item": "minecraft:glass_pane" },
+    "L": { "item": "worklight:fluorescein" }
+  },
+  "result": { "id": "worklight:panel_light", "count": 1 }
+}

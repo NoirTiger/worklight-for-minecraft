@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "worklight:wrench",
+    { "id": "#c:tools/wrench", "required": false },
+    { "id": "#forge:tools/wrench", "required": false },
+    { "id": "create:wrench", "required": false },
+    { "id": "create:wand_of_symmetry", "required": false },
+    { "id": "immersiveengineering:hammer", "required": false },
+    { "id": "mekanism:configurator", "required": false },
+    { "id": "railcraft:crowbar_iron", "required": false },
+    { "id": "railcraft:crowbar_steel", "required": false },
+    { "id": "thermal:wrench", "required": false }
+  ]
+}

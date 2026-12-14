@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#worklight:wrenches",
+    "#minecraft:swords",
+    "#minecraft:axes",
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    "#minecraft:hoes",
+    { "id": "#c:tools", "required": false },
+    { "id": "#forge:tools", "required": false },
+    { "id": "#create:tools", "required": false },
+    { "id": "#immersiveengineering:tools", "required": false }
+  ]
+}
