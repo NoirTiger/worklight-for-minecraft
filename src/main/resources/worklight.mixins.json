@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.worklight.compat.iris.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.example.worklight.compat.iris.WorklightMixinPlugin",
+  "mixins": [
+    "IdMapMixin",
+    "IrisLoaderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

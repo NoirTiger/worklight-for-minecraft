@@ -5,6 +5,36 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-17
+
+### Added
+- **Runtime Iris integration (no more shaderpack patching)**: when Iris loads a shaderpack, the mod now injects
+  its lamp → colored-light material mappings directly into Iris' in-memory `IdMap` and enables the pack's
+  colored blocklight switch (e.g. `MULTICOLORED_BLOCKLIGHT`) through Iris' option queue.
+  - Works with **BSL Shaders v10.1.x (recommended)** and **BSL Shaders Classic v10.0** out of the box —
+    any pack using the BSL "Colored Light Data" convention (`block.15xxx` entries + `lightColorsRGB` table +
+    `MULTICOLORED_BLOCKLIGHT` macro) is detected automatically.
+  - Entries are **appended** to existing material-ID lists (merging with the pack's own vanilla colored-light
+    mappings instead of overwriting them, which the old patch script accidentally did for 6 BSL IDs).
+  - Graceful fallback: packs without colored blocklight support (Complementary Reimagined/Unbound,
+    Rethinking Voxels, Photon, Bliss, Just Colored Lighting, Solas, miniature-shader, …) and vanilla/no-shader
+    setups simply keep the lamps' normal white light; a single log line is written and nothing crashes.
+  - Optional, zero hard dependency: client Mixin config is gated by `WorklightMixinPlugin` (only applies when
+    Iris is installed).
+  - New config `config/worklight-iris.json` (`enabled`, `enableColoredLightDefine`, `debug`, `dyeOverrides`).
+  - Logs are tagged `[Worklight/Iris]` (detected convention, injected entry count, fallback reason).
+- Optional dependency declaration on `iris` in `neoforge.mods.toml`.
+
+### Changed
+- Colored light no longer requires modifying shaderpack `.zip` files or keeping `.bak` backups; shaderpack
+  updates and switching packs work without re-patching.
+- README: documented that colored light requires a supporting shaderpack, listed recommended / unsupported
+  packs, the fallback mechanism, the new config file and the `[Worklight/Iris]` log tag.
+
+### Removed
+- `patch_worklights_shaders.ps1` (obsolete shaderpack patching script). If an old patched shaderpack is still
+  present, restore the original from its `.zip.bak`; the mod detects already-patched packs and skips injection.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

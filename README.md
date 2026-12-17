@@ -8,6 +8,12 @@
 针对 **Minecraft 1.21.1 / NeoForge 21.1.x** 的工装风装饰灯具模组：
 4 种灯具 × 16 色染色 × 5 种模式（含 RGB 动画）× 红石控制 + 含水支持。
 
+> **⚠️ 重要：染色灯的「彩色光」需要光影包支持。**
+> 模组本身只提供发光方块（原版光照等级，发白光）；**彩色方块光必须由光影包实现**。
+> 客户端安装 **Iris** 并使用 **BSL Shaders v10.1.x（推荐）** 等支持彩色方块光、采用 BSL "Colored Light Data" 约定的光影包时，
+> 模组会在运行时**自动注入**灯具映射并打开光影包的彩色光开关（**无需修改光影包文件**）；
+> 没有光影包 / 光影包不支持彩色方块光时，灯具**自动降级为原版白光**，不报错、不崩溃。详见 [彩色光与光影包](#彩色光与光影包重要)。
+
 ![Worklights showcase](docs/showcase.jpg)
 
 ## 特性
@@ -64,40 +70,112 @@
 ## 安装
 
 1. 安装 **Minecraft 1.21.1** + **NeoForge 21.1.x**（Java 21）
-2. 把 [`worklight-1.0.0.jar`](https://github.com/NoirTiger/worklight-for-minecraft/releases)（或自行构建的 jar）放进 `mods/` 目录
+2. 把 [`worklight-1.1.0.jar`](https://github.com/NoirTiger/worklight-for-minecraft/releases)（或自行构建的 jar）放进 `mods/` 目录
+3. （可选）安装 **Iris Shaders** 并启用支持彩色方块光的光影包，见下一节
+
+## 彩色光与光影包（重要）
+
+**染色灯的彩色光不是原版能力，必须由光影包实现。** 模组自身只负责：
+
+- 灯具方块本身的发光（原版光照等级：平板灯 / 灯管 15、筒灯 13、射灯 7，即白光）；
+- 在 **Iris** 加载光影包时，把「灯具方块状态 → 彩色光材质 ID」映射**运行时注入**到 Iris 的内存表（**不修改光影包文件**，换包 / 更新光影包零维护），并按需打开光影包的彩色方块光开关。
+
+### 环境要求
+
+- 客户端安装 **Iris Shaders**（实测版本 1.8.14；作为可选依赖，未安装时模组其它功能不受影响）
+- 当前光影包支持彩色方块光，且采用 **BSL 的 "Colored Light Data" 约定**：
+  `shaders/block.properties` 的 `block.15xxx` 条目 + GLSL 里的 `lightColorsRGB` 颜色表 + `MULTICOLORED_BLOCKLIGHT` 宏
+
+### 当前推荐 / 实测可用的光影包
+
+| 光影包 | 状态 | 说明 |
+|---|---|---|
+| **BSL Shaders v10.1.x**（如 `BSL_v10.1.3`） | ✅ **推荐** | 主要适配目标；50 色表使用内置的精调染料映射 |
+| BSL Shaders Classic v10.0 | ✅ 可用 | 与 BSL 10.1.x 同约定、同 50 色表，自动识别 |
+| 其它 BSL 10 系衍生包 | ⚠️ 未逐一验证 | 只要保留 `block.15xxx` + `lightColorsRGB` + `MULTICOLORED_BLOCKLIGHT` 约定即可被自动识别，日志里会出现 `已注入 N 条灯具映射` |
+
+### 已知不支持彩色光的光影包（会自动降级为白光）
+
+| 光影包 | 原因 |
+|---|---|
+| Complementary Reimagined / Unbound | 彩色光写死在 `GetVoxelIDs(mat)` / `GetSpecialBlocklightColor()` 中，`block.properties` 不使用 `block.15xxx` |
+| Rethinking Voxels | Complementary 派生，同上 |
+| Photon | 自带的 LPV 彩色光照实现 |
+| Bliss | Chocapic13 系 LPV 体素化彩色光，并非 BSL 约定 |
+| Just Colored Lighting | 自定义 `block.1003x` 材质分组 |
+| Solas | 只有全局「方块光颜色」RGB 调节，没有逐方块彩色光 |
+| miniature-shader 等 | 无彩色方块光实现 |
+
+### 降级机制
+
+每个光影包加载时，桥接会读取它的 `shaders/` 目录做探测：
+
+- **支持**：
+  - 自动打开彩色方块光选项（如 `MULTICOLORED_BLOCKLIGHT=true`，会记录到该包在 `shaderpacks/` 下对应的 `.txt` 选项文件里）；
+  - 把 4 种灯 × 16 色 × 亮态（`color=0..15`，熄灭态 `16..31` 不会命中）共 64 条映射**追加**到 Iris 材质表对应 ID 的列表里（不覆盖光影包原有的原版彩色光映射）。
+- **不支持**：记录一条日志后跳过（`不支持彩色方块光…灯具在它下面只发白光`），**不改动光影包设置**；灯具继续按原版光照等级发白光 + 模组自带的灯面渲染光晕，**不会报错或崩溃**。
+- **未安装 Iris / 未开启光影**：同不支持，只发原版白光。
+- **旧版补丁包检测**：若光影包里已经带有 `worklight:` 条目（1.0.0 的补丁脚本留下的），桥接会识别并跳过注入，并在日志里提示恢复原版光影包。
+
+### 旧版「补丁脚本」已废弃
+
+1.0.0 时代需要用 `patch_worklights_shaders.ps1` 直接改写光影包 zip（并生成 `.bak` 备份），该做法已被运行时注入取代、脚本已移除。
+如果之前打过补丁：把 `shaderpacks/xxx.zip.bak` 改回 `xxx.zip`（删除被打补丁的 zip）即可恢复原版光影包。
+
+### 局限
+
+- 彩色光按方块状态**静态取色**：RGB1 / RGB2 动画模式下彩色光仍为白光（灯面本身照常播放动画），RGB3 使用染料颜色；
+- 彩色方块光受光影包自身的距离 / 性能设置限制；BSL 下需要启用实时阴影（`SHADOW`）；
+- 若色表里没有精确同色项，染料色会匹配到表中色相最接近的项，可在配置中手动覆盖。
+
+### 配置 `config/worklight-iris.json`
+
+首次加载光影包时自动生成：
+
+```json
+{
+  "enabled": true,
+  "enableColoredLightDefine": true,
+  "debug": false,
+  "dyeOverrides": {}
+}
+```
+
+| 字段 | 说明 |
+|---|---|
+| `enabled` | 是否启用 Iris 桥接（关闭后只发原版白光，不再注入映射 / 修改选项） |
+| `enableColoredLightDefine` | 是否自动打开光影包的彩色方块光宏（如 `MULTICOLORED_BLOCKLIGHT`） |
+| `debug` | 输出更详细的日志（异常堆栈、染料 → 色表下标映射） |
+| `dyeOverrides` | 手动覆盖「染料下标（0–15）→ 色表下标（1 基）」，例如 `{"14": 1}` |
+
+### 日志标识
+
+桥接日志统一以 `[Worklight/Iris]` 前缀写入 `logs/latest.log`：
+
+- `…识别到彩色方块光约定（色表 50 项，宏 MULTICOLORED_BLOCKLIGHT），已注入 64 条灯具映射`
+- `…不支持彩色方块光（…），灯具在它下面只发白光（原版光照）`
+- `…启用彩色方块光选项 MULTICOLORED_BLOCKLIGHT = true`
 
 ## 从源码构建
 
 需要 **JDK 21**，Gradle 使用仓库自带的 wrapper：
 
 ```bash
-./gradlew build        # 产物: build/libs/worklight-1.0.0.jar
+./gradlew build        # 产物: build/libs/worklight-1.1.0.jar
 ./gradlew runClient    # 开发客户端
 ./gradlew runServer    # 开发服务端
 ```
 
 > 如果网络需要代理，把代理写在本机的 `~/.gradle/gradle.properties` 里（不要改仓库里的 `gradle.properties`）。
 
-## 与光影的兼容（BSL 彩色方块光）
-
-原版光照没有颜色。本模组在 **BSL v10 系列光影（配合 Colorwheel）** 下可以把染色灯具的光变成对应颜色：
-
-- 彩色光通过 `shaders/block.properties` 的 `block.150xx` 条目实现；条目**不含** `lit` 过滤，因此方块状态把亮灭编码进 `color`（`0–15` = 点亮，`16–31` = 熄灭），熄灭的灯不会命中，不会被当成发光体。
-- BSL 默认关闭 `MULTICOLORED_BLOCKLIGHT`，需要启用（补丁脚本会一并处理）。
-- 局限：彩色光按方块状态**静态取色**，RGB1/RGB2 动画无法驱动彩色光（它们发白光），RGB3 发染色颜色。
-
-`patch_worklights_shaders.ps1`（Windows PowerShell）可以自动给 shaderpacks 目录下的 BSL 系列光影打补丁并启用选项：
-
-```powershell
-powershell -File patch_worklights_shaders.ps1 -ShaderpacksDir "你的整合包\.minecraft\shaderpacks"
-```
-
 ## 项目结构
 
 ```
-src/main/java/com/example/worklight/   模组源码（方块、模式、扳手、BER 渲染器…）
-src/main/resources/                    资源与数据（blockstates / models / textures / recipes / lang …）
-docs/                                  README 用截图
+src/main/java/com/example/worklight/            模组源码（方块、模式、扳手、BER 渲染器…）
+src/main/java/com/example/worklight/compat/iris  Iris 运行时桥（光影包探测 / 色表解析 / 映射注入 / Mixin，可选依赖）
+src/main/resources/worklight.mixins.json         客户端 Mixin 配置（仅在检测到 Iris 时生效）
+src/main/resources/                              资源与数据（blockstates / models / textures / recipes / lang …）
+docs/                                            README 用截图
 ```
 
 ## 许可证
